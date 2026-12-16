@@ -1437,7 +1437,7 @@
     </aside>
   </div>
   </div>
-</runway-section></main><dialog id="bag-dialog"><div class="bag-heading"><h2>Your styling bag</h2><button id="close-bag" aria-label="Close styling bag">×</button></div><p class="bag-note">A local outfit shortlist. No payment or order is collected here. Open a piece on the original demo to continue.</p><div id="bag-items"></div><p id="bag-total"></p><button id="export-bag">Download outfit shortlist</button></dialog><div id="bag-status" role="status" aria-live="polite"></div><script  defer>
+</runway-section></main><dialog id="bag-dialog"><div class="bag-heading"><h2>Aapka Cart</h2><button id="close-bag" aria-label="Close cart">×</button></div><p class="bag-note">Yahan aapke chune hue pieces hain. Size aur quantity check karo, phir WhatsApp par order bhejo.</p><div id="bag-items"></div><p id="bag-total"></p><a id="wa-checkout" href="https://wa.me/919343433511" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#25A35A;color:#fff;padding:16px 20px;width:100%;font:700 14px/1 Helvetica,Arial,sans-serif;letter-spacing:.04em;text-decoration:none;margin-top:8px">WhatsApp par order karo</a><button id="export-bag" style="margin-top:10px;background:none;color:#151413;border:1px solid #d9d9d9">Shortlist download karo</button></dialog><div id="bag-status" role="status" aria-live="polite"></div><script  defer>
 'use strict';
 window.decodeRunwayImage = image => {
   const reveal = () => image.decode().then(() => image.classList.add('is-decoded')).catch(() => { if (image.naturalWidth) image.classList.add('is-decoded'); });
@@ -1479,7 +1479,7 @@ window.RunwayBag = (() => {
     const list = document.getElementById('bag-items');
     list.replaceChildren();
     let total = 0;
-    if (!entries.length) { const empty = document.createElement('p'); empty.textContent='Your styling bag is empty. Choose a size beside a piece to save it.'; empty.className='bag-note'; list.append(empty); }
+    if (!entries.length) { const empty = document.createElement('p'); empty.textContent='Cart khali hai. Kisi piece ke paas size chuno aur cart me daalo.'; empty.className='bag-note'; list.append(empty); }
     for (const entry of entries) {
       const { product,variant } = find(catalog,entry.id);
       total += product.price*entry.quantity;
@@ -1488,13 +1488,28 @@ window.RunwayBag = (() => {
       const details=document.createElement('div');
       const title=document.createElement('h3'); title.textContent=product.name;
       const options=document.createElement('p'); options.textContent=`Size ${variant.o.join(' / ')} · Quantity ${entry.quantity} · ${money(product.price*entry.quantity)}`;
-      const link=document.createElement('a'); const url=new URL(product.url); if(url.hostname !== 'nike-makknzjs.myshopify.com') throw new Error('Invalid product URL'); link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View original piece ↗';
+      const link=document.createElement('a'); link.href='https://wa.me/919343433511?text='+encodeURIComponent('Namaste! Mujhe '+product.name+' chahiye.'); link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='WhatsApp par poocho ↗';
       details.append(title,options,link);
+      const qty=document.createElement('div'); qty.style.cssText='display:flex;align-items:center;gap:10px;margin-top:8px';
+      const minus=document.createElement('button'); minus.textContent='−'; minus.setAttribute('aria-label','Quantity kam karo'); minus.style.cssText='border:1px solid #ccc;background:#fff;width:30px;height:30px;font-size:16px;line-height:1;cursor:pointer';
+      minus.onclick=()=>{ if(entry.quantity>1){entry.quantity--;} else {entries=entries.filter(e=>e.id!==entry.id);} save();render(); };
+      const qn=document.createElement('span'); qn.textContent=entry.quantity; qn.style.cssText='font-size:13px;min-width:18px;text-align:center';
+      const plus=document.createElement('button'); plus.textContent='+'; plus.setAttribute('aria-label','Quantity badhao'); plus.style.cssText=minus.style.cssText;
+      plus.onclick=()=>{ entry.quantity=Math.min(20,entry.quantity+1); save();render(); };
+      qty.append(minus,qn,plus); details.append(qty);
       const remove=document.createElement('button');remove.textContent='×';remove.setAttribute('aria-label','Remove '+product.name);remove.onclick=()=>{entries=entries.filter(e=>e.id!==entry.id);save();render();};
       row.append(img,details,remove);list.append(row);
     }
-    document.getElementById('bag-total').textContent=entries.length?'Reference subtotal '+money(total):'';
+    document.getElementById('bag-total').textContent=entries.length?'Total: '+money(total):'';
     document.getElementById('export-bag').disabled=!entries.length;
+    const waBtn=document.getElementById('wa-checkout');
+    if(waBtn){
+      const lines=entries.map(e=>{const{product,variant}=find(catalog,e.id);return `• ${product.name} (${variant.o.join('/')}) x${e.quantity} = ${money(product.price*e.quantity)}`;});
+      const msg=entries.length
+        ? `Namaste! Mujhe ye order karna hai:\n${lines.join('\n')}\nTotal: ${money(total)}\n\nMera naam: \nAddress: `
+        : 'Namaste! Mujhe kapde ki dukaan ke liye website banwani hai.';
+      waBtn.href='https://wa.me/919343433511?text='+encodeURIComponent(msg);
+    }
   }
   async function add(items) {
     const catalog=await catalogPromise;
@@ -1503,14 +1518,14 @@ window.RunwayBag = (() => {
       const existing=entries.find(e=>e.id===item.id);
       if(existing)existing.quantity=Math.min(20,existing.quantity+1);else entries.push({id:item.id,quantity:1});
     }
-    save();await render();notify(items.length===1?'Piece saved to your styling bag':'Look saved to your styling bag');
+    save();await render();notify(items.length===1?'Cart me daal diya':'Look cart me daal diya');
   }
   document.getElementById('open-bag').addEventListener('click',()=>{render().then(()=>document.getElementById('bag-dialog').showModal()).catch(e=>notify(e.message));});
   document.getElementById('close-bag').addEventListener('click',()=>document.getElementById('bag-dialog').close());
   document.getElementById('bag-dialog').addEventListener('click',event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.currentTarget.close();}});
   document.getElementById('export-bag').addEventListener('click',async()=>{
     const catalog=await catalogPromise;
-    const text=['RUNWAY — STYLING SHORTLIST','Reference prices; no order or payment has been placed.','',...entries.map(e=>{const{product,variant}=find(catalog,e.id);return `${product.name} · Size ${variant.o.join(' / ')} · Quantity ${e.quantity}\n${product.url}`;})].join('\n\n');
+    const text=['KAPDE COLLECTION — SHORTLIST','Ye sirf shortlist hai. Order WhatsApp par karein: +91 93434 33511','',...entries.map(e=>{const{product,variant}=find(catalog,e.id);return `${product.name} · Size ${variant.o.join(' / ')} · Quantity ${e.quantity} · ${money(product.price*e.quantity)}`;})].join('\n\n');
     const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='runway-outfit-shortlist.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
   render().catch(e=>notify(e.message));
