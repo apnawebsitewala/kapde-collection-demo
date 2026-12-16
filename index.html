@@ -1437,7 +1437,18 @@
     </aside>
   </div>
   </div>
-</runway-section></main><dialog id="bag-dialog"><div class="bag-heading"><h2>Aapka Cart</h2><button id="close-bag" aria-label="Close cart">×</button></div><p class="bag-note">Yahan aapke chune hue pieces hain. Size aur quantity check karo, phir WhatsApp par order bhejo.</p><div id="bag-items"></div><p id="bag-total"></p><a id="wa-checkout" href="https://wa.me/919343433511" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#25A35A;color:#fff;padding:16px 20px;width:100%;font:700 14px/1 Helvetica,Arial,sans-serif;letter-spacing:.04em;text-decoration:none;margin-top:8px">WhatsApp par order karo</a><button id="export-bag" style="margin-top:10px;background:none;color:#151413;border:1px solid #d9d9d9">Shortlist download karo</button></dialog><div id="bag-status" role="status" aria-live="polite"></div><script  defer>
+</runway-section></main><dialog id="bag-dialog"><div class="bag-heading"><h2>Aapka Cart</h2><button id="close-bag" aria-label="Close cart">×</button></div><p class="bag-note">Yahan aapke chune hue pieces hain. Size aur quantity check karo, phir WhatsApp par order bhejo.</p><div id="bag-items"></div><p id="bag-total"></p><div id="order-form" style="display:grid;gap:10px;margin-top:14px">
+  <p class="bag-note" style="margin:0">Order details bharo (naam, number, address):</p>
+  <input id="of-name" placeholder="Aapka naam" autocomplete="name" style="padding:12px;border:1px solid #ccc;font-size:14px;width:100%">
+  <input id="of-phone" placeholder="Mobile number" inputmode="tel" autocomplete="tel" style="padding:12px;border:1px solid #ccc;font-size:14px;width:100%">
+  <input id="of-addr" placeholder="Pura address (gaon / shahar)" autocomplete="street-address" style="padding:12px;border:1px solid #ccc;font-size:14px;width:100%">
+  <input id="of-pin" placeholder="Pincode" inputmode="numeric" maxlength="6" style="padding:12px;border:1px solid #ccc;font-size:14px;width:100%">
+  <select id="of-pay" style="padding:12px;border:1px solid #ccc;font-size:14px;background:#fff;width:100%">
+    <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+    <option value="UPI / Online Payment">UPI / Online Payment</option>
+  </select>
+</div>
+<a id="wa-checkout" href="https://wa.me/919343433511" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#25A35A;color:#fff;padding:16px 20px;width:100%;font:700 14px/1 Helvetica,Arial,sans-serif;letter-spacing:.04em;text-decoration:none;margin-top:10px">Order place karo (WhatsApp)</a><button id="export-bag" style="margin-top:10px;background:none;color:#151413;border:1px solid #d9d9d9">Shortlist download karo</button></dialog><div id="bag-status" role="status" aria-live="polite"></div><script  defer>
 'use strict';
 window.decodeRunwayImage = image => {
   const reveal = () => image.decode().then(() => image.classList.add('is-decoded')).catch(() => { if (image.naturalWidth) image.classList.add('is-decoded'); });
@@ -1523,6 +1534,19 @@ window.RunwayBag = (() => {
   document.getElementById('open-bag').addEventListener('click',()=>{render().then(()=>document.getElementById('bag-dialog').showModal()).catch(e=>notify(e.message));});
   document.getElementById('close-bag').addEventListener('click',()=>document.getElementById('bag-dialog').close());
   document.getElementById('bag-dialog').addEventListener('click',event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.currentTarget.close();}});
+  document.getElementById('wa-checkout').addEventListener('click',async ev=>{
+    const val = id => (document.getElementById(id).value || '').trim();
+    const name=val('of-name'), phone=val('of-phone'), addr=val('of-addr'), pin=val('of-pin');
+    const pay=document.getElementById('of-pay').value;
+    if(!entries.length){ ev.preventDefault(); notify('Cart khali hai. Pehle koi piece add karo.'); return; }
+    if(!name || !phone || !addr){ ev.preventDefault(); notify('Naam, mobile number aur address bharo.'); return; }
+    if(phone.replace(/\D/g,'').length < 10){ ev.preventDefault(); notify('Sahi mobile number daalo.'); return; }
+    const catalog=await catalogPromise;
+    let total=0;
+    const lines=entries.map(e=>{const{product,variant}=find(catalog,e.id); total+=product.price*e.quantity; return `• ${product.name} (${variant.o.join('/')}) x${e.quantity} = ${money(product.price*e.quantity)}`;});
+    const msg=`*NAYA ORDER*\n\n${lines.join('\n')}\nTotal: ${money(total)}\nPayment: ${pay}\n\nNaam: ${name}\nMobile: ${phone}\nAddress: ${addr}${pin?', '+pin:''}`;
+    ev.currentTarget.href='https://wa.me/919343433511?text='+encodeURIComponent(msg);
+  });
   document.getElementById('export-bag').addEventListener('click',async()=>{
     const catalog=await catalogPromise;
     const text=['KAPDE COLLECTION — SHORTLIST','Ye sirf shortlist hai. Order WhatsApp par karein: +91 93434 33511','',...entries.map(e=>{const{product,variant}=find(catalog,e.id);return `${product.name} · Size ${variant.o.join(' / ')} · Quantity ${e.quantity} · ${money(product.price*e.quantity)}`;})].join('\n\n');
