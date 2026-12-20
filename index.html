@@ -590,6 +590,31 @@
   .kc-reveal{opacity:1 !important;transform:none !important;filter:none !important;transition:none !important}
 }
 </style>
+
+<style>
+.pm-sec{background:#fff;color:#151413;font-family:Helvetica,Arial,sans-serif;padding:56px 0 16px}
+.pm-wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.pm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.pm-eyebrow{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#7A2230;margin:0 0 10px}
+.pm-head h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,6vw,50px);line-height:1;font-weight:400;margin:0}
+.pm-head h2 em{font-style:italic;color:#7A2230}
+.pm-link{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7A2230;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(122,34,48,.35);padding-bottom:4px}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pm-card{position:relative;display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#ece7e0;text-decoration:none;box-shadow:0 12px 32px rgba(21,20,19,.08);isolation:isolate}
+.pm-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.pm-card:hover img{transform:scale(1.06)}
+.pm-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 40%,rgba(20,12,10,.16) 60%,rgba(20,12,10,.84) 100%)}
+.pm-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 14px;color:#fff}
+.pm-cat{display:block;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f0c9a0;margin-bottom:6px}
+.pm-name{display:block;font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,4.6vw,25px);line-height:1.05}
+.pm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.pm-price{font-size:15px;font-weight:700}
+.pm-cta{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);padding:7px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.pm-badge{position:absolute;top:12px;left:12px;z-index:3;background:#7A2230;color:#fff;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.pm-note{font-size:12px;color:#8a837c;line-height:1.7;margin:16px 0 0}
+@media(min-width:900px){.pm-grid{grid-template-columns:repeat(3,1fr);gap:18px}.pm-info{padding:20px 18px}}
+@media(prefers-reduced-motion:reduce){.pm-card img{transition:none}}
+</style>
 </head><body><header class="site-header shopify-section-group-header-group"><a href="./" class="brand" aria-label="Home" style="font-family:Georgia,serif;font-size:20px;font-weight:600;letter-spacing:.02em;text-decoration:none;color:#151413">Kapde<span style="color:#7A2230">.</span></a><nav aria-label="Main navigation"><a href="./">Home</a><a href="#indian-models">Shop</a><a href="#looks">Looks</a><a href="#policies">Policies</a><a href="https://wa.me/919343433511?text=Namaste!%20Mujhe%20kapde%20ki%20dukaan%20ke%20liye%20website%20banwani%20hai." target="_blank" rel="noopener noreferrer">WhatsApp</a></nav><button id="open-bag" aria-label="Open styling bag"><svg width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2"/></svg><span data-cart-count>0</span></button></header>
 <section class="kc-hero" id="shop">
   <div class="kc-wrap kc-hero-grid">
@@ -2765,39 +2790,24 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
 </script>
 
 
-<section id="indian-models" style="background:#fff;color:#151413;padding:64px 20px 40px;border-top:1px solid #e4e4e4;font-family:Helvetica,Arial,sans-serif">
-  <div style="max-width:1280px;margin:0 auto">
-    <p style="margin:0 0 14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#666">Indian Models</p>
-    <h2 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,7vw,72px);line-height:1;font-weight:400;color:#151413">Indian Models, <em style="font-style:italic;color:#7A2230">Indian Style.</em></h2>
-    <p style="margin:18px 0 0;max-width:620px;font-size:15px;line-height:1.8;color:#555">Desi kapde, desi andaaz — saree, kurta aur sherwani. Price INR me hai, seedha WhatsApp par order karo.</p>
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px">
-      <div style="background:#fff;border:1px solid #e8e4df">
-        <div style="aspect-ratio:3/4;overflow:hidden;background:#eceae6"><img src="https://images.pexels.com/photos/41421256/pexels-photo-41421256.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Elegant Saree Look - Indian model" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        <div style="padding:16px 14px 18px"><p style="margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A2230">Women / Saree</p><h3 style="margin:8px 0 6px;font-family:Georgia,serif;font-size:22px;font-weight:400">Elegant Saree Look</h3><p style="margin:0;font-size:14px;color:#444">₹2,499</p><a href="https://wa.me/919343433511?text=Namaste!%20Mujhe%20Elegant%20Saree%20Look%20order%20karna%20hai." target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#151413;text-decoration:underline;text-underline-offset:4px">WhatsApp par order karo</a></div>
-      </div>
-      <div style="background:#fff;border:1px solid #e8e4df">
-        <div style="aspect-ratio:3/4;overflow:hidden;background:#eceae6"><img src="https://images.pexels.com/photos/34755227/pexels-photo-34755227.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Red Saree Portrait - Indian model" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        <div style="padding:16px 14px 18px"><p style="margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A2230">Women / Saree</p><h3 style="margin:8px 0 6px;font-family:Georgia,serif;font-size:22px;font-weight:400">Red Saree Portrait</h3><p style="margin:0;font-size:14px;color:#444">₹1,999</p><a href="https://wa.me/919343433511?text=Namaste!%20Mujhe%20Red%20Saree%20Portrait%20order%20karna%20hai." target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#151413;text-decoration:underline;text-underline-offset:4px">WhatsApp par order karo</a></div>
-      </div>
-      <div style="background:#fff;border:1px solid #e8e4df">
-        <div style="aspect-ratio:3/4;overflow:hidden;background:#eceae6"><img src="https://images.pexels.com/photos/41234202/pexels-photo-41234202.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Classic Drape Saree - Indian model" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        <div style="padding:16px 14px 18px"><p style="margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A2230">Women / Saree</p><h3 style="margin:8px 0 6px;font-family:Georgia,serif;font-size:22px;font-weight:400">Classic Drape Saree</h3><p style="margin:0;font-size:14px;color:#444">₹2,999</p><a href="https://wa.me/919343433511?text=Namaste!%20Mujhe%20Classic%20Drape%20Saree%20order%20karna%20hai." target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#151413;text-decoration:underline;text-underline-offset:4px">WhatsApp par order karo</a></div>
-      </div>
-      <div style="background:#fff;border:1px solid #e8e4df">
-        <div style="aspect-ratio:3/4;overflow:hidden;background:#eceae6"><img src="https://images.pexels.com/photos/8489652/pexels-photo-8489652.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Festive Kurta Set - Indian model" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        <div style="padding:16px 14px 18px"><p style="margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A2230">Men / Kurta</p><h3 style="margin:8px 0 6px;font-family:Georgia,serif;font-size:22px;font-weight:400">Festive Kurta Set</h3><p style="margin:0;font-size:14px;color:#444">₹1,299</p><a href="https://wa.me/919343433511?text=Namaste!%20Mujhe%20Festive%20Kurta%20Set%20order%20karna%20hai." target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#151413;text-decoration:underline;text-underline-offset:4px">WhatsApp par order karo</a></div>
-      </div>
-      <div style="background:#fff;border:1px solid #e8e4df">
-        <div style="aspect-ratio:3/4;overflow:hidden;background:#eceae6"><img src="https://images.pexels.com/photos/7956933/pexels-photo-7956933.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Embroidered Kurta - Indian model" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        <div style="padding:16px 14px 18px"><p style="margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A2230">Men / Kurta</p><h3 style="margin:8px 0 6px;font-family:Georgia,serif;font-size:22px;font-weight:400">Embroidered Kurta</h3><p style="margin:0;font-size:14px;color:#444">₹1,499</p><a href="https://wa.me/919343433511?text=Namaste!%20Mujhe%20Embroidered%20Kurta%20order%20karna%20hai." target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#151413;text-decoration:underline;text-underline-offset:4px">WhatsApp par order karo</a></div>
-      </div>
-      <div style="background:#fff;border:1px solid #e8e4df">
-        <div style="aspect-ratio:3/4;overflow:hidden;background:#eceae6"><img src="https://images.pexels.com/photos/8770930/pexels-photo-8770930.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Black Sherwani Look - Indian model" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        <div style="padding:16px 14px 18px"><p style="margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A2230">Men / Sherwani</p><h3 style="margin:8px 0 6px;font-family:Georgia,serif;font-size:22px;font-weight:400">Black Sherwani Look</h3><p style="margin:0;font-size:14px;color:#444">₹3,499</p><a href="https://wa.me/919343433511?text=Namaste!%20Mujhe%20Black%20Sherwani%20Look%20order%20karna%20hai." target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#151413;text-decoration:underline;text-underline-offset:4px">WhatsApp par order karo</a></div>
-      </div>
+<section class="pm-sec" id="indian-models">
+  <div class="pm-wrap">
+    <div class="pm-head">
+      <div><p class="pm-eyebrow">Bestsellers</p><h2>Indian Models, <em>Indian Style.</em></h2></div>
+      <a class="pm-link" href="#more-products">More Products &rarr;</a>
     </div>
+    <div class="pm-grid">
+<a class="pm-card kc-reveal" href="https://wa.me/919343433511?text=Namaste%21%20Mujhe%20Banarasi%20Silk%20Saree%20order%20karna%20hai." target="_blank" rel="noopener" aria-label="Banarasi Silk Saree, &#8377;2,499 — WhatsApp par order karein"><span class="pm-badge">Bestseller</span><img src="https://images.pexels.com/photos/41421256/pexels-photo-41421256.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Elegant Indian woman wearing a silk saree" loading="lazy"><span class="pm-shade"></span><span class="pm-info"><span class="pm-cat">Women &middot; Saree</span><span class="pm-name">Banarasi Silk Saree</span><span class="pm-row"><span class="pm-price">&#8377;2,499</span><span class="pm-cta">Order &rarr;</span></span></span></a>
+<a class="pm-card kc-reveal" href="https://wa.me/919343433511?text=Namaste%21%20Mujhe%20Festive%20Silk%20Saree%20order%20karna%20hai." target="_blank" rel="noopener" aria-label="Festive Silk Saree, &#8377;1,999 — WhatsApp par order karein"><span class="pm-badge">New</span><img src="https://images.pexels.com/photos/35399676/pexels-photo-35399676.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Woman in a vibrant festive saree, fashion portrait" loading="lazy"><span class="pm-shade"></span><span class="pm-info"><span class="pm-cat">Women &middot; Saree</span><span class="pm-name">Festive Silk Saree</span><span class="pm-row"><span class="pm-price">&#8377;1,999</span><span class="pm-cta">Order &rarr;</span></span></span></a>
+<a class="pm-card kc-reveal" href="https://wa.me/919343433511?text=Namaste%21%20Mujhe%20Classic%20Cotton%20Saree%20order%20karna%20hai." target="_blank" rel="noopener" aria-label="Classic Cotton Saree, &#8377;2,999 — WhatsApp par order karein"><img src="https://images.pexels.com/photos/41234202/pexels-photo-41234202.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Woman in a traditional Indian saree" loading="lazy"><span class="pm-shade"></span><span class="pm-info"><span class="pm-cat">Women &middot; Saree</span><span class="pm-name">Classic Cotton Saree</span><span class="pm-row"><span class="pm-price">&#8377;2,999</span><span class="pm-cta">Order &rarr;</span></span></span></a>
+<a class="pm-card kc-reveal" href="https://wa.me/919343433511?text=Namaste%21%20Mujhe%20Festive%20Kurta%20Set%20order%20karna%20hai." target="_blank" rel="noopener" aria-label="Festive Kurta Set, &#8377;1,299 — WhatsApp par order karein"><span class="pm-badge">Bestseller</span><img src="https://images.pexels.com/photos/8489652/pexels-photo-8489652.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Man wearing a festive yellow kurta" loading="lazy"><span class="pm-shade"></span><span class="pm-info"><span class="pm-cat">Men &middot; Kurta</span><span class="pm-name">Festive Kurta Set</span><span class="pm-row"><span class="pm-price">&#8377;1,299</span><span class="pm-cta">Order &rarr;</span></span></span></a>
+<a class="pm-card kc-reveal" href="https://wa.me/919343433511?text=Namaste%21%20Mujhe%20Embroidered%20Kurta%20order%20karna%20hai." target="_blank" rel="noopener" aria-label="Embroidered Kurta, &#8377;1,499 — WhatsApp par order karein"><img src="https://images.pexels.com/photos/7956933/pexels-photo-7956933.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Man wearing an embroidered traditional kurta" loading="lazy"><span class="pm-shade"></span><span class="pm-info"><span class="pm-cat">Men &middot; Kurta</span><span class="pm-name">Embroidered Kurta</span><span class="pm-row"><span class="pm-price">&#8377;1,499</span><span class="pm-cta">Order &rarr;</span></span></span></a>
+<a class="pm-card kc-reveal" href="https://wa.me/919343433511?text=Namaste%21%20Mujhe%20Black%20Sherwani%20order%20karna%20hai." target="_blank" rel="noopener" aria-label="Black Sherwani, &#8377;3,499 — WhatsApp par order karein"><span class="pm-badge">Premium</span><img src="https://images.pexels.com/photos/8770930/pexels-photo-8770930.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Man wearing a black sherwani" loading="lazy"><span class="pm-shade"></span><span class="pm-info"><span class="pm-cat">Men &middot; Sherwani</span><span class="pm-name">Black Sherwani</span><span class="pm-row"><span class="pm-price">&#8377;3,499</span><span class="pm-cta">Order &rarr;</span></span></span></a>
+    </div>
+    <p class="pm-note">* Demo products hain. Asli dukaan me aapke product photo, naam aur price lagenge. Photo par tap karke seedha WhatsApp order karo.</p>
   </div>
 </section>
+
 <section id="more-products" style="background:#FAF9F7;color:#151413;padding:72px 20px 40px;border-top:1px solid #e4e4e4;font-family:Helvetica,Arial,sans-serif">
   <div style="max-width:1280px;margin:0 auto">
     <p style="margin:0 0 14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#666">More Collection</p>
